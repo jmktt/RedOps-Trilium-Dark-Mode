@@ -5697,3 +5697,36 @@ html .ck-content blockquote::before,
 html .ck-content blockquote::after {
     content: none !important;
 }
+
+/* Workspace e filtro da árvore: o que o Trilium esconde fica escondido */
+
+html :is(#ft-id-1, .fancytree-container) .fancytree-node.fancytree-hide,
+html :is(#ft-id-1, .fancytree-container) .fancytree-node.fancytree-submatch:not(.fancytree-match) {
+    display: none !important;
+}
+
+html :is(#ft-id-1, .fancytree-container) .fancytree-submatch:not(.fancytree-match) + ul {
+    margin-inline-start: 0 !important;
+    padding-inline-start: 0 !important;
+    border: 0 !important;
+}
+
+/* ===== Promoted attributes: compacto e limpo ===== */
+.promoted-attributes-container { gap: 4px 18px !important; padding: 2px 0 6px !important; }
+.promoted-attribute-cell { display: flex; align-items: center; gap: 6px; margin: 0 !important; padding: 0 !important; }
+.promoted-attribute-cell > label {
+  font-size: 10.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted-text-color); margin: 0 !important; padding: 0 !important; white-space: nowrap;
+}
+.promoted-attribute-cell .input-group { flex-wrap: nowrap; width: auto; align-items: center; margin: 0 !important; }
+.promoted-attribute-cell .promoted-attribute-input {
+  height: 22px !important; min-height: 0 !important; padding: 0 4px !important; font-size: 12.5px !important;
+  background: transparent !important; border: 0 !important; border-bottom: 1px solid transparent !important;
+  border-radius: 0 !important; box-shadow: none !important; width: auto; min-width: 60px; field-sizing: content;
+  line-height: 22px !important; margin: 0 !important; align-self: center;
+}
+.promoted-attribute-cell .promoted-attribute-input:hover { border-bottom-color: var(--main-border-color) !important; }
+.promoted-attribute-cell .promoted-attribute-input:focus { border-bottom-color: var(--muted-text-color) !important; }
+.promoted-attribute-cell .promoted-attribute-input::placeholder { color: var(--muted-text-color); opacity: .5; font-style: italic; }
+.promoted-attribute-cell input[type="number"] { text-align: left !important; }
+.promoted-attribute-cell .input-group-text, .promoted-attribute-cell .btn { height: 22px; padding: 0 4px !important; font-size: 12px; }
